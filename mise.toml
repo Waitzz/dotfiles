@@ -35,6 +35,7 @@ npm.package_manager = "npm"
 [dotfiles]
 "~/.config/mise/config.toml" = { source = "mise.toml", mode = "symlink" }
 "~/.bash_aliases" = { source = "bash/.bash_aliases", mode = "symlink" }
+"~/.bashrc.d/proxy.sh" = { source = "bash/.bashrc.d/proxy.sh", mode = "symlink" }
 "~/.inputrc" = { source = "readline/.inputrc", mode = "symlink" }
 "~/.tmux.conf" = { source = "tmux/tmux.conf", mode = "symlink" }
 "~/.gitmux.conf" = { source = "tmux/gitmux.conf", mode = "symlink" }
