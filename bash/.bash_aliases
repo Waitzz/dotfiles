@@ -52,10 +52,5 @@ if [[ -n "$CONDA_PREFIX" && -d "$CONDA_PREFIX/share" ]]; then
     fi
 fi
 
-# boot up x-cmd
-if [[ -f "$HOME/.x-cmd.root/X" ]]; then
-    . "$HOME/.x-cmd.root/X"
-fi
-
 # activate mise
 eval "$(mise activate bash)"
