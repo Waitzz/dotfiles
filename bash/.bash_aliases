@@ -52,9 +52,6 @@ if [[ -n "$CONDA_PREFIX" && -d "$CONDA_PREFIX/share" ]]; then
     fi
 fi
 
-# activate mise
-eval "$(mise activate bash)"
-
 # source ~/.bashrc.d snippets on Debian-based systems (from Fedora dot-bashrc)
 if [ -f /etc/debian_version ] && [ -d "$HOME/.bashrc.d" ]; then
     for rc in "$HOME/.bashrc.d"/*; do
@@ -64,3 +61,6 @@ if [ -f /etc/debian_version ] && [ -d "$HOME/.bashrc.d" ]; then
     done
     unset -v rc
 fi
+
+# activate mise
+eval "$(mise activate bash)"
