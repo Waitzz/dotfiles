@@ -26,7 +26,13 @@ pixi completion --shell bash > "${XDG_DATA_HOME:-$HOME/.local/share}/mise-comple
 """ }
 
 [hooks]
-postinstall = "misecompsync --shell bash"
+postinstall = """
+set -e
+misecompsync --shell bash
+comp_dir="${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions"
+mkdir -p "$comp_dir/bash-completion"
+ln -sfn ../bash "$comp_dir/bash-completion/completions"
+"""
 
 [settings]
 dotfiles.root = "."

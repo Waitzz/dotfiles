@@ -34,10 +34,12 @@ if [[ ":$PATH:" != *":$HOME/.pixi/bin:"* ]]; then
     export PATH="$HOME/.pixi/bin:$PATH"
 fi
 
-# mise-completions-sync
-for f in ${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions/bash/*; do
-    [[ -f "$f" ]] && source "$f"
-done
+# add mise-completions to XDG_DATA_DIRS for bash-completion lazy loading
+if [[ -d "${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions" ]]; then
+    if [[ ":$XDG_DATA_DIRS:" != *":${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions:"* ]]; then
+        export XDG_DATA_DIRS="${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
+    fi
+fi
 
 # add pixi completions to XDG_DATA_DIRS
 if [[ -d "$HOME/.pixi/share" ]]; then
